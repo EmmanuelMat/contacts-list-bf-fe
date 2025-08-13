@@ -11,19 +11,32 @@ const backendClient = new BackendClient();
 
 export const DashboardPage: FC<RouteComponentProps> = () => {
   const [users, setUsers] = useState<IUserProps[]>([]);
-  const loading = true;
+  const [loading, setLoading] = useState<boolean>(true);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [pageCount, setPageCount] = useState<number>(1);
 
   useEffect(() => {
     const fetchData = async () => {
-      const result = await backendClient.getAllUsers();
+      const result = await backendClient.getAllUsers(searchTerm, pageCount);
       setUsers(result.data);
+      setLoading(false);
+      
     };
 
     fetchData();
-  });
+  }, [searchTerm,  pageCount]);
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setSearchTerm(e.target.value);
+ 
+  }
 
   return (
     <div style={{ paddingTop: "30px" }}>
+      <input  type="text" placeholder="Search" onChange={handleChange} />
+      <span>page: {pageCount}</span>
+      <button onClick={() => setPageCount(pageCount + 1)}>Next</button>
+      <button onClick={() => setPageCount(pageCount - 1)}>Back</button>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         {loading ? (
           <div

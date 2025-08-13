@@ -8,7 +8,7 @@ export class BackendClient {
     this.baseUrl = baseUrl;
   }
 
-  async getAllUsers(): Promise<{ data: IUserProps[] }> {
-    return (await axios.get(`${this.baseUrl}/people`, {})).data;
+  async getAllUsers(input: string, page: number): Promise<{ data: IUserProps[] }> {
+    return (await axios.get(`${this.baseUrl}/people/all?page=${page}&input=${input}`, {})).data;
   }
 }
